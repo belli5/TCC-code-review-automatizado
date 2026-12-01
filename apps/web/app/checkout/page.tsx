@@ -409,7 +409,7 @@ export default function CheckoutPage() {
                 </p>
               )}
               {payment.method === 'pix' && <p>PIX — QR Code gerado após a confirmação</p>}
-              {payment.method === 'boleto' && <p>Boleto — vencimento em 3 dias</p>}
+              {payment.method === 'boleto' && <p>Boleto — vencimento em 3 dias úteis</p>}
             </div>
 
             <div className="review-block">

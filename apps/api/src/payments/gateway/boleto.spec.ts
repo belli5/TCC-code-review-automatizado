@@ -1,4 +1,11 @@
-import { BOLETO_DUE_DAYS, boletoDueDate, buildBoleto, dueDateFactor, mod10 } from './boleto';
+import {
+  BOLETO_DUE_BUSINESS_DAYS,
+  boletoDueDate,
+  buildBoleto,
+  dueDateFactor,
+  isBusinessDay,
+  mod10,
+} from './boleto';
 
 describe('mod10', () => {
   it('calcula o dígito verificador com pesos alternados 2 e 1', () => {
@@ -84,10 +91,42 @@ describe('buildBoleto', () => {
   });
 });
 
+describe('isBusinessDay', () => {
+  it('considera útil um dia de semana comum', () => {
+    expect(isBusinessDay(new Date('2026-08-26T12:00:00.000Z'))).toBe(true);
+  });
+
+  it('não considera útil sábado nem domingo', () => {
+    expect(isBusinessDay(new Date('2026-08-29T12:00:00.000Z'))).toBe(false);
+    expect(isBusinessDay(new Date('2026-08-30T12:00:00.000Z'))).toBe(false);
+  });
+
+  it('não considera útil um feriado nacional', () => {
+    expect(isBusinessDay(new Date('2026-09-07T12:00:00.000Z'))).toBe(false);
+    expect(isBusinessDay(new Date('2026-11-20T12:00:00.000Z'))).toBe(false);
+  });
+});
+
 describe('boletoDueDate', () => {
-  it('vence em 3 dias corridos', () => {
-    const now = new Date('2026-08-29T12:00:00.000Z');
-    expect(boletoDueDate(now).toISOString().slice(0, 10)).toBe('2026-09-01');
-    expect(BOLETO_DUE_DAYS).toBe(3);
+  const due = (iso: string) => boletoDueDate(new Date(iso)).toISOString().slice(0, 10);
+
+  it('vence em 3 dias úteis', () => {
+    expect(BOLETO_DUE_BUSINESS_DAYS).toBe(3);
+    expect(due('2026-08-24T12:00:00.000Z')).toBe('2026-08-27');
+  });
+
+  it('pula o fim de semana', () => {
+    expect(due('2026-08-27T12:00:00.000Z')).toBe('2026-09-01');
+    expect(due('2026-08-29T12:00:00.000Z')).toBe('2026-09-02');
+  });
+
+  it('pula feriado nacional', () => {
+    expect(due('2026-09-04T12:00:00.000Z')).toBe('2026-09-10');
+  });
+
+  it('preserva o horário da emissão', () => {
+    expect(boletoDueDate(new Date('2026-08-24T15:30:00.000Z')).toISOString()).toBe(
+      '2026-08-27T15:30:00.000Z',
+    );
   });
 });

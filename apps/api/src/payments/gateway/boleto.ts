@@ -78,10 +78,32 @@ export function buildBoleto({
   };
 }
 
-export const BOLETO_DUE_DAYS = 3;
+export const BOLETO_DUE_BUSINESS_DAYS = 3;
+
+const NATIONAL_HOLIDAYS = new Set([
+  '01-01',
+  '04-21',
+  '05-01',
+  '09-07',
+  '10-12',
+  '11-02',
+  '11-15',
+  '11-20',
+  '12-25',
+]);
+
+export function isBusinessDay(date: Date): boolean {
+  const weekday = date.getUTCDay();
+  if (weekday === 0 || weekday === 6) return false;
+  return !NATIONAL_HOLIDAYS.has(date.toISOString().slice(5, 10));
+}
 
 export function boletoDueDate(now: Date = new Date()): Date {
   const due = new Date(now.getTime());
-  due.setDate(due.getDate() + BOLETO_DUE_DAYS);
+  let remaining = BOLETO_DUE_BUSINESS_DAYS;
+  while (remaining > 0) {
+    due.setUTCDate(due.getUTCDate() + 1);
+    if (isBusinessDay(due)) remaining -= 1;
+  }
   return due;
 }

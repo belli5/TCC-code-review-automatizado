@@ -20,7 +20,7 @@ export interface PaymentState {
 const METHODS: { id: PaymentMethod; label: string; hint: string }[] = [
   { id: 'credit_card', label: 'Cartão de crédito', hint: 'Aprovação na hora, em até 12x' },
   { id: 'pix', label: 'PIX', hint: 'Confirmação em segundos' },
-  { id: 'boleto', label: 'Boleto', hint: 'Compensa em até 2 dias úteis' },
+  { id: 'boleto', label: 'Boleto', hint: 'Vence em 3 dias úteis' },
 ];
 
 function installmentOptions(totalCents: number): number[] {
@@ -177,7 +177,7 @@ export function PaymentForm({
       {value.method === 'boleto' && (
         <div className="method-explainer">
           <p>
-            Geramos um boleto com vencimento em 3 dias. O pedido é separado depois da
+            Geramos um boleto com vencimento em 3 dias úteis. O pedido é separado depois da
             compensação.
           </p>
           <p className="muted">Boleto não permite parcelamento.</p>

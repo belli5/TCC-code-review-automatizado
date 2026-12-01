@@ -4,6 +4,8 @@ import { api } from '../../lib/api';
 import { ProductCard } from '../../components/ProductCard';
 import { ProductFilters } from '../../components/ProductFilters';
 import { ApiOffline } from '../../components/ApiOffline';
+import { Pagination } from '../../components/Pagination';
+import { rangeLabel } from '../../lib/pagination';
 
 interface SearchParams {
   search?: string;
@@ -66,7 +68,9 @@ export default async function SearchPage({
         <div className="section-header">
           <h1 className="section-title">{title}</h1>
           <span className="muted">
-            {data.total} {data.total === 1 ? 'produto' : 'produtos'}
+            {data.totalPages > 1
+              ? `Mostrando ${rangeLabel(data.page, data.pageSize, data.total)} produtos`
+              : `${data.total} ${data.total === 1 ? 'produto' : 'produtos'}`}
           </span>
         </div>
 
@@ -85,19 +89,11 @@ export default async function SearchPage({
               ))}
             </div>
 
-            {data.totalPages > 1 && (
-              <nav className="pagination" aria-label="Paginação">
-                {Array.from({ length: data.totalPages }, (_, index) => index + 1).map((n) => (
-                  <Link
-                    key={n}
-                    href={pageHref(filters, n)}
-                    className={n === data.page ? 'page-link is-active' : 'page-link'}
-                  >
-                    {n}
-                  </Link>
-                ))}
-              </nav>
-            )}
+            <Pagination
+              page={data.page}
+              totalPages={data.totalPages}
+              hrefFor={(n) => pageHref(filters, n)}
+            />
           </>
         )}
       </div>

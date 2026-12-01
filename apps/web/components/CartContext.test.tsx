@@ -1,6 +1,6 @@
 import { render, screen, act } from '@testing-library/react';
 import { useEffect } from 'react';
-import { CartProvider, useCart } from './CartContext';
+import { CART_TTL_MS, CartProvider, restoreCart, useCart } from './CartContext';
 
 const CAMISETA = {
   productId: '1',
@@ -141,9 +141,49 @@ describe('CartContext (unitário)', () => {
       first.api.addItem(TENIS, 2);
     });
 
-    expect(JSON.parse(localStorage.getItem('ecommerce-cart') ?? '[]')).toHaveLength(1);
+    expect(JSON.parse(localStorage.getItem('ecommerce-cart') ?? '{}').items).toHaveLength(1);
 
     const second = renderCart();
     expect(second.api.items[0]).toMatchObject({ productId: '2', quantity: 2 });
+  });
+
+  it('limita cada produto a 5 unidades por pedido, mesmo com estoque maior', () => {
+    const cart = renderCart();
+    act(() => {
+      cart.api.addItem(TENIS, 8);
+    });
+
+    expect(cart.api.items[0].quantity).toBe(5);
+
+    act(() => {
+      cart.api.updateQuantity('2', 7);
+    });
+
+    expect(cart.api.items[0].quantity).toBe(5);
+  });
+});
+
+describe('restoreCart', () => {
+  const now = Date.UTC(2026, 11, 1);
+  const saved = (items: unknown[], updatedAt: number) => JSON.stringify({ items, updatedAt });
+
+  it('restaura o carrinho salvo há menos de 7 dias', () => {
+    const items = restoreCart(saved([{ ...TENIS, quantity: 2 }], now - CART_TTL_MS + 1000), now);
+    expect(items).toMatchObject([{ productId: '2', quantity: 2 }]);
+  });
+
+  it('descarta o carrinho salvo há mais de 7 dias', () => {
+    expect(restoreCart(saved([{ ...TENIS, quantity: 2 }], now - CART_TTL_MS - 1000), now)).toEqual([]);
+  });
+
+  it('aceita o formato antigo, uma lista, e corrige quantidades acima do limite', () => {
+    const items = restoreCart(JSON.stringify([{ ...TENIS, quantity: 9 }]), now);
+    expect(items[0].quantity).toBe(5);
+  });
+
+  it('ignora itens com quantidade zerada e conteúdo inválido', () => {
+    expect(restoreCart(saved([{ ...TENIS, quantity: 0 }], now), now)).toEqual([]);
+    expect(restoreCart('{quebrado', now)).toEqual([]);
+    expect(restoreCart(null, now)).toEqual([]);
   });
 });

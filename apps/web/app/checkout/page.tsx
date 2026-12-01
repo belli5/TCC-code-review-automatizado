@@ -14,6 +14,7 @@ import {
   onlyDigits,
 } from '../../lib/format';
 import { loadDraft, clearDraft } from '../../lib/checkout-draft';
+import { installmentOption } from '../../lib/installments';
 import { rememberOrder } from '../../lib/my-orders';
 import { StepIndicator } from './StepIndicator';
 import { PaymentForm, PaymentState } from './PaymentForm';
@@ -405,7 +406,7 @@ export default function CheckoutPage() {
               {payment.method === 'credit_card' && (
                 <p>
                   Cartão final {onlyDigits(payment.card.number).slice(-4)} · {payment.installments}x
-                  de {formatCents(Math.floor(totalCents / payment.installments))}
+                  de {formatCents(installmentOption(totalCents, payment.installments).installmentCents)}
                 </p>
               )}
               {payment.method === 'pix' && <p>PIX — QR Code gerado após a confirmação</p>}

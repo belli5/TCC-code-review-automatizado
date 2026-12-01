@@ -9,6 +9,7 @@ import {
   PaymentMethod,
   PaymentStatus,
   authorizeCard,
+  financedTotalCents,
   isAsynchronousMethod,
   isValidInstallmentCount,
 } from './gateway/fake-gateway';
@@ -136,7 +137,7 @@ export class PaymentsService {
         orderId,
         method: 'credit_card',
         status: authorization.approved ? 'paid' : 'declined',
-        amountCents,
+        amountCents: financedTotalCents(amountCents, installments),
         installments,
         cardBrand: authorization.brand,
         cardLast4: authorization.last4,

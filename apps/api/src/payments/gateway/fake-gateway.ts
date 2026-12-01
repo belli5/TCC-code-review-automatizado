@@ -49,6 +49,8 @@ export const TEST_CARDS = [
 
 export const MAX_INSTALLMENTS = 12;
 export const MIN_INSTALLMENT_CENTS = 2000;
+export const INTEREST_FREE_INSTALLMENTS = 6;
+export const MONTHLY_INTEREST_RATE = 0.0199;
 
 export interface CardInput {
   number: string;
@@ -118,6 +120,17 @@ export function isValidInstallmentCount(amountCents: number, installments: numbe
     installments >= 1 &&
     installments <= maxInstallmentsFor(amountCents)
   );
+}
+
+// Acima de 6x a loja repassa o custo do parcelamento: parcela fixa pela tabela
+// Price, arredondada para cima para a soma nunca ficar abaixo do financiado.
+export function financedTotalCents(amountCents: number, installments: number): number {
+  if (installments <= INTEREST_FREE_INSTALLMENTS) {
+    return amountCents;
+  }
+  const rate = MONTHLY_INTEREST_RATE;
+  const installmentCents = Math.ceil((amountCents * rate) / (1 - (1 + rate) ** -installments));
+  return installmentCents * installments;
 }
 
 export function isAsynchronousMethod(method: PaymentMethod): boolean {

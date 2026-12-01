@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
-import { useCart } from '../../components/CartContext';
+import { MAX_UNITS_PER_PRODUCT, maxUnits, useCart } from '../../components/CartContext';
 import { ApiError, CouponApplication, CouponListItem, ShippingQuote, api } from '../../lib/api';
 import { formatBusinessDays, formatCents, maskZipCode } from '../../lib/format';
 import { loadDraft, saveDraft } from '../../lib/checkout-draft';
@@ -109,8 +109,12 @@ export default function CartPage() {
                   <strong>{item.name}</strong>
                 </Link>
                 <span className="muted">{formatCents(item.priceCents)} cada</span>
-                {item.quantity >= item.maxStock && (
-                  <span className="warning-text">Máximo disponível em estoque</span>
+                {item.quantity >= maxUnits(item.maxStock) && (
+                  <span className="warning-text">
+                    {item.maxStock > MAX_UNITS_PER_PRODUCT
+                      ? `Limite de ${MAX_UNITS_PER_PRODUCT} unidades por pedido`
+                      : 'Máximo disponível em estoque'}
+                  </span>
                 )}
               </div>
 
@@ -129,7 +133,7 @@ export default function CartPage() {
                   className="button-secondary"
                   onClick={() => updateQuantity(item.productId, item.quantity + 1)}
                   aria-label={`Aumentar quantidade de ${item.name}`}
-                  disabled={item.quantity >= item.maxStock}
+                  disabled={item.quantity >= maxUnits(item.maxStock)}
                 >
                   +
                 </button>

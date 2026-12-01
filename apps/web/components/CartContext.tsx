@@ -27,9 +27,30 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 const STORAGE_KEY = 'ecommerce-cart';
 
+export const MAX_UNITS_PER_PRODUCT = 5;
+export const CART_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+export function maxUnits(maxStock: number): number {
+  return Math.max(1, Math.min(maxStock, MAX_UNITS_PER_PRODUCT));
+}
+
 function clampQuantity(quantity: number, maxStock: number): number {
-  const ceiling = maxStock > 0 ? maxStock : 1;
-  return Math.max(1, Math.min(quantity, ceiling));
+  return Math.max(1, Math.min(quantity, maxUnits(maxStock)));
+}
+
+export function restoreCart(raw: string | null, now: number = Date.now()): CartItem[] {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    const stored = Array.isArray(parsed) ? { items: parsed, updatedAt: now } : parsed;
+    if (!Array.isArray(stored?.items) || typeof stored.updatedAt !== 'number') return [];
+    if (now - stored.updatedAt > CART_TTL_MS) return [];
+    return (stored.items as CartItem[])
+      .filter((item) => item.quantity > 0)
+      .map((item) => ({ ...item, quantity: clampQuantity(item.quantity, item.maxStock) }));
+  } catch {
+    return [];
+  }
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
@@ -37,21 +58,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored);
-        setItems(Array.isArray(parsed) ? parsed : []);
-      } catch {
-        setItems([]);
-      }
-    }
+    setItems(restoreCart(localStorage.getItem(STORAGE_KEY)));
     setLoaded(true);
   }, []);
 
   useEffect(() => {
     if (loaded) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ items, updatedAt: Date.now() }));
     }
   }, [items, loaded]);
 

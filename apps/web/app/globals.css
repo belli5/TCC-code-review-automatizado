@@ -739,6 +739,23 @@ fieldset.form-group {
   color: #fff;
 }
 
+.page-link:not(.is-active):not(.is-disabled):hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.page-link.is-disabled {
+  color: var(--muted);
+  cursor: default;
+  opacity: 0.5;
+}
+
+.page-gap {
+  align-self: center;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
 /* --- página do produto --------------------------------------------------- */
 
 .breadcrumb {

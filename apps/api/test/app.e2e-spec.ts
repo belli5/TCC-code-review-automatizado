@@ -571,6 +571,24 @@ describe('Esteira de compra (e2e)', () => {
       expect(await stockOf(tenisId)).toBe(estoqueComPedido + 2);
     });
 
+    it('não cancela um pedido que já entrou em separação', async () => {
+      const criado = await checkout({
+        ...BASE_CHECKOUT,
+        items: [{ productId: tenisId, quantity: 1 }],
+        payment: APPROVED_CARD,
+      }).expect(201);
+      const separado = await http().post(`/orders/${criado.body.id}/advance`).expect(200);
+      expect(separado.body.canCancel).toBe(false);
+
+      const estoqueEmSeparacao = await stockOf(tenisId);
+      await http().post(`/orders/${criado.body.id}/cancel`).send({}).expect(409);
+
+      const pedido = await http().get(`/orders/${criado.body.id}`).expect(200);
+      expect(pedido.body.status).toBe('processing');
+      expect(pedido.body.payment.status).toBe('paid');
+      expect(await stockOf(tenisId)).toBe(estoqueEmSeparacao);
+    });
+
     it('devolve 404 para pedido inexistente', async () => {
       await http().post('/orders/nao-existe/cancel').send({}).expect(404);
     });

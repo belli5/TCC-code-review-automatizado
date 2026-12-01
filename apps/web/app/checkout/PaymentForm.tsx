@@ -60,8 +60,10 @@ export function PaymentForm({
               checked={value.method === method.id}
               onChange={() => onChange({ ...value, method: method.id })}
             />
-            <strong>{method.label}</strong>
-            <span className="muted">{method.hint}</span>
+            <span className="method-text">
+              <strong>{method.label}</strong>
+              <span className="method-hint">{method.hint}</span>
+            </span>
           </label>
         ))}
       </div>

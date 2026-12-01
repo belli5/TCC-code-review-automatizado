@@ -151,7 +151,7 @@ export default function CartPage() {
       </div>
 
       <aside className="summary">
-        <h2>Resumo</h2>
+        <h2 className="summary-title">Resumo do pedido</h2>
 
         <form onSubmit={applyCoupon} className="summary-block">
           <label htmlFor="coupon">Cupom de desconto</label>
@@ -271,6 +271,8 @@ export default function CartPage() {
             <dd>{formatCents(totalCents)}</dd>
           </div>
         </dl>
+
+        <p className="summary-note">Pague com cartão, PIX ou boleto na próxima etapa.</p>
 
         <Link href="/checkout" className="button button-block">
           Finalizar compra

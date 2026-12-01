@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { PaymentMethod, TestCard, api } from '../../lib/api';
 import { formatCents, maskCardNumber, maskExpiry, onlyDigits } from '../../lib/format';
+import { installmentOptions } from '../../lib/installments';
 
 export interface CardState {
   number: string;
@@ -18,15 +19,10 @@ export interface PaymentState {
 }
 
 const METHODS: { id: PaymentMethod; label: string; hint: string }[] = [
-  { id: 'credit_card', label: 'Cartão de crédito', hint: 'Aprovação na hora, em até 12x' },
+  { id: 'credit_card', label: 'Cartão de crédito', hint: 'Até 6x sem juros ou 12x com juros' },
   { id: 'pix', label: 'PIX', hint: 'Confirmação em segundos' },
   { id: 'boleto', label: 'Boleto', hint: 'Compensa em até 2 dias úteis' },
 ];
-
-function installmentOptions(totalCents: number): number[] {
-  const max = Math.max(1, Math.min(12, Math.floor(totalCents / 2000)));
-  return Array.from({ length: max }, (_, index) => index + 1);
-}
 
 export function PaymentForm({
   value,
@@ -123,9 +119,12 @@ export function PaymentForm({
               value={value.installments}
               onChange={(event) => onChange({ ...value, installments: Number(event.target.value) })}
             >
-              {installmentOptions(totalCents).map((n) => (
-                <option key={n} value={n}>
-                  {n}x de {formatCents(Math.floor(totalCents / n))} sem juros
+              {installmentOptions(totalCents).map((option) => (
+                <option key={option.count} value={option.count}>
+                  {option.count}x de {formatCents(option.installmentCents)}{' '}
+                  {option.withInterest
+                    ? `com juros (total ${formatCents(option.totalCents)})`
+                    : 'sem juros'}
                 </option>
               ))}
             </select>

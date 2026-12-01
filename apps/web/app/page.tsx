@@ -60,7 +60,7 @@ export default async function HomePage() {
             <span>Acima de {formatCents(data.freeShippingThresholdCents)}</span>
           </li>
           <li>
-            <strong>Até 12x</strong>
+            <strong>Até 6x</strong>
             <span>Sem juros no cartão</span>
           </li>
           <li>

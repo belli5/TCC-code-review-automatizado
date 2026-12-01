@@ -1,7 +1,9 @@
 import {
+  INTEREST_FREE_INSTALLMENTS,
   MIN_INSTALLMENT_CENTS,
   TEST_CARDS,
   authorizeCard,
+  financedTotalCents,
   isAsynchronousMethod,
   isValidInstallmentCount,
   maxInstallmentsFor,
@@ -113,6 +115,27 @@ describe('parcelamento', () => {
     expect(isValidInstallmentCount(100000, 13)).toBe(false);
     expect(isValidInstallmentCount(6000, 4)).toBe(false);
     expect(isValidInstallmentCount(6000, 0)).toBe(false);
+  });
+});
+
+describe('financedTotalCents', () => {
+  it('não cobra juros até 6x', () => {
+    expect(INTEREST_FREE_INSTALLMENTS).toBe(6);
+    for (let n = 1; n <= 6; n += 1) {
+      expect(financedTotalCents(100000, n)).toBe(100000);
+    }
+  });
+
+  it('aplica 1,99% ao mês pela tabela Price acima de 6x', () => {
+    expect(financedTotalCents(100000, 7)).toBe(15446 * 7);
+    expect(financedTotalCents(100000, 12)).toBe(9451 * 12);
+    expect(financedTotalCents(30000, 12)).toBe(2836 * 12);
+  });
+
+  it('o total financiado cresce com o número de parcelas', () => {
+    const totals = [7, 8, 9, 10, 11, 12].map((n) => financedTotalCents(100000, n));
+    expect([...totals].sort((a, b) => a - b)).toEqual(totals);
+    expect(totals[0]).toBeGreaterThan(100000);
   });
 });
 

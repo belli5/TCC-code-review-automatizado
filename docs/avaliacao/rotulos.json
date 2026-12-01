@@ -1,4 +1,25 @@
 {
   "criterio": "É de alto risco o PR que altera a lógica de autenticação, carrinho, pagamento ou fluxo de compras. O rótulo é atribuído pelo autor a partir do diff, antes de ver a decisão do Jev.",
-  "prs": []
+  "prs": [
+    {
+      "pr": 7,
+      "branch": "feat/pagamento-juros-parcelamento",
+      "rotulo_autor": "alto"
+    },
+    {
+      "pr": 8,
+      "branch": "style/cabecalho",
+      "rotulo_autor": "baixo"
+    },
+    {
+      "pr": 9,
+      "branch": "style/cartao-produto",
+      "rotulo_autor": "baixo"
+    },
+    {
+      "pr": 10,
+      "branch": "style/telas-carrinho-pagamento",
+      "rotulo_autor": "baixo"
+    }
+  ]
 }

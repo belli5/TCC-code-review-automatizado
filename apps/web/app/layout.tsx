@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { CartProvider } from '../components/CartContext';
 import { Header } from '../components/Header';
+import { Footer } from '../components/Footer';
 
 export const metadata: Metadata = {
   title: 'Loja Simples',
@@ -16,14 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CartProvider>
           <Header />
           <main className="container">{children}</main>
-          <footer className="site-footer">
-            <div className="container">
-              <p>
-                Loja Simples — projeto de demonstração. Pagamentos, PIX e boletos são
-                fictícios e nenhuma cobrança real é feita.
-              </p>
-            </div>
-          </footer>
+          <Footer />
         </CartProvider>
       </body>
     </html>

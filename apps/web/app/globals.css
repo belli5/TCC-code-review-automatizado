@@ -178,6 +178,29 @@ h3 {
   padding: 20px;
 }
 
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
 /* --- botões -------------------------------------------------------------- */
 
 button,

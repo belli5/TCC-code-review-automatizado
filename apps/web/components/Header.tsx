@@ -1,14 +1,17 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useCart } from './CartContext';
 
 export function Header() {
   const { count } = useCart();
   const router = useRouter();
+  const pathname = usePathname();
   const [term, setTerm] = useState('');
+
+  const navClass = (href: string) => (pathname.startsWith(href) ? 'is-active' : undefined);
 
   function handleSearch(event: React.FormEvent) {
     event.preventDefault();
@@ -20,7 +23,10 @@ export function Header() {
     <header className="header">
       <div className="header-inner">
         <Link href="/" className="brand">
-          🛍️ Loja Simples
+          <span className="brand-mark" aria-hidden="true">
+            🛍️
+          </span>
+          Loja Simples
         </Link>
 
         <form className="header-search" onSubmit={handleSearch} role="search">
@@ -37,10 +43,20 @@ export function Header() {
         </form>
 
         <nav className="header-nav">
-          <Link href="/busca">Produtos</Link>
-          <Link href="/meus-pedidos">Meus pedidos</Link>
-          <Link href="/admin/pedidos">Admin</Link>
-          <Link href="/cart" className="cart-link">
+          <Link href="/busca" className={navClass('/busca')}>
+            Produtos
+          </Link>
+          <Link href="/meus-pedidos" className={navClass('/meus-pedidos')}>
+            Meus pedidos
+          </Link>
+          <Link href="/admin/pedidos" className={navClass('/admin')}>
+            Admin
+          </Link>
+          <Link
+            href="/cart"
+            className="cart-link"
+            aria-label={count > 0 ? `Carrinho com ${count} ${count === 1 ? 'item' : 'itens'}` : 'Carrinho'}
+          >
             Carrinho
             {count > 0 && <span className="cart-count">{count}</span>}
           </Link>

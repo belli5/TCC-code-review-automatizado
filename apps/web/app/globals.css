@@ -105,6 +105,10 @@ h3 {
 .header {
   background: #0f172a;
   color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.25);
 }
 
 .header-inner {
@@ -118,9 +122,23 @@ h3 {
 }
 
 .brand {
-  font-weight: 700;
-  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.02em;
   white-space: nowrap;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 18px;
 }
 
 .header-search {
@@ -146,11 +164,21 @@ h3 {
 }
 
 .header-nav a {
-  opacity: 0.85;
+  opacity: 0.8;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition:
+    opacity 0.15s ease,
+    border-color 0.15s ease;
 }
 
-.header-nav a:hover {
+.header-nav a:hover,
+.header-nav a.is-active {
   opacity: 1;
+}
+
+.header-nav a.is-active {
+  border-bottom-color: #60a5fa;
 }
 
 .cart-link {
@@ -162,10 +190,14 @@ h3 {
 }
 
 .cart-count {
-  background: var(--primary);
+  background: #f59e0b;
+  color: #0f172a;
   border-radius: 999px;
-  padding: 1px 8px;
+  min-width: 22px;
+  padding: 1px 7px;
   font-size: 12px;
+  font-weight: 800;
+  text-align: center;
 }
 
 .site-footer {

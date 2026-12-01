@@ -258,6 +258,12 @@ export default function OrderPage({ params }: { params: Promise<{ id: string }> 
             Cancelar pedido
           </button>
         )}
+        {order.status === 'processing' && (
+          <p className="muted">
+            O pedido já está em separação e não pode mais ser cancelado. Depois da entrega, você
+            pode pedir a devolução.
+          </p>
+        )}
       </footer>
     </div>
   );

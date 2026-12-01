@@ -35,10 +35,10 @@ describe('máquina de estados do pedido', () => {
     expect(isFinalStatus('paid')).toBe(false);
   });
 
-  it('só cancela enquanto o pedido não saiu para entrega', () => {
+  it('só cancela antes de o pedido entrar em separação', () => {
     expect(canCancel('awaiting_payment')).toBe(true);
     expect(canCancel('paid')).toBe(true);
-    expect(canCancel('processing')).toBe(true);
+    expect(canCancel('processing')).toBe(false);
     expect(canCancel('shipped')).toBe(false);
     expect(canCancel('delivered')).toBe(false);
   });

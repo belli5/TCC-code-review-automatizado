@@ -54,6 +54,24 @@
       "item_tcc": 12,
       "branch": "feat/pedido-sem-cancelamento-em-separacao",
       "rotulo_autor": "alto"
+    },
+    {
+      "pr": 16,
+      "item_tcc": null,
+      "branch": "avaliacao/rotulos",
+      "rotulo_autor": "baixo"
+    },
+    {
+      "pr": 17,
+      "item_tcc": null,
+      "branch": "feat/pagina-404",
+      "rotulo_autor": "baixo"
+    },
+    {
+      "pr": 18,
+      "item_tcc": null,
+      "branch": "style/rodape",
+      "rotulo_autor": "baixo"
     }
   ]
 }

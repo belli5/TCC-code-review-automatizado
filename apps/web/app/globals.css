@@ -178,6 +178,32 @@ h3 {
   padding: 20px;
 }
 
+.not-found {
+  max-width: 520px;
+  margin: 64px auto;
+  text-align: center;
+}
+
+.not-found-code {
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.not-found h1 {
+  margin-bottom: 12px;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
 /* --- botões -------------------------------------------------------------- */
 
 button,

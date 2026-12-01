@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Segunda camada da revisão: o CodeRabbit resume o PR e comenta linha a linha,
+# mas nunca bloqueia o merge. Quem bloqueia são os gates determinísticos; quem
+# decide se o PR precisa de revisor é o Risk Triage.
+language: pt-BR
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  review_status: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - '!**/package-lock.json'
+  path_instructions:
+    - path: 'apps/api/src/{payments,orders,coupons,shipping}/**'
+      instructions: >-
+        Área crítica (pagamento, carrinho e fluxo de compras). Valores em centavos
+        inteiros, preço sempre recalculado no servidor, estoque baixado com UPDATE
+        condicional, transições de status pela máquina de estados.
+    - path: 'apps/web/{components/CartContext.tsx,app/cart/**,app/checkout/**}'
+      instructions: >-
+        Área crítica no front-end. Separe mudança visual de mudança de
+        comportamento e aponte quando o front passa a decidir preço ou total.
+    - path: '.github/workflows/**'
+      instructions: >-
+        O pipeline é código com acesso a tokens. Actions pinadas por SHA,
+        permissões mínimas por job, checkout sem persist-credentials e nada de
+        expressões do evento interpoladas em run.
+
+chat:
+  auto_reply: true

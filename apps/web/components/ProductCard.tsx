@@ -6,7 +6,7 @@ import { Stars } from './Stars';
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <Link href={`/product/${product.slug}`} className="card">
+    <Link href={`/product/${product.slug}`} className={product.inStock ? 'card' : 'card is-soldout'}>
       <div className="card-media">
         <Image
           src={product.image}
@@ -39,7 +39,10 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
 
         {product.inStock && product.stock <= 10 && (
-          <span className="card-lowstock">Restam {product.stock} unidades</span>
+          <span className="card-lowstock">
+            <span className="card-lowstock-dot" aria-hidden="true" />
+            Restam {product.stock} unidades
+          </span>
         )}
       </div>
     </Link>

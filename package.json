@@ -17,6 +17,8 @@
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "test:e2e": "npm run test:e2e --workspace=apps/api --if-present",
+    "test:triage": "node --test scripts/risk-triage/policy.test.mjs scripts/risk-triage/jev.test.mjs scripts/risk-triage/report.test.mjs scripts/risk-triage/stats.test.mjs",
+    "triage:evaluate": "node scripts/risk-triage/evaluate.mjs docs/avaliacao/rotulos.json",
     "ci": "npm run lint && npm run typecheck && npm run build && npm run test && npm run test:e2e"
   },
   "comment:overrides": "Vulnerabilidades em dependencias transitivas, que nao declaramos e nao podemos versionar direto. O override sobe so o pacote afetado, sem arrastar a major do pacote pai que o traz. Cada linha sai daqui quando o pai passar a resolver sozinho uma versao >= a fixada.",

@@ -50,9 +50,16 @@ export default async function HomePage() {
             <strong>{formatCents(data.freeShippingThresholdCents)}</strong>. Pague com PIX, boleto
             ou cartão em até 12x.
           </p>
-          <Link href="/busca" className="button">
-            Ver todos os produtos
-          </Link>
+          <div className="hero-actions">
+            <Link href="/busca" className="button">
+              Ver todos os produtos
+            </Link>
+            {data.onSale.length > 0 && (
+              <Link href="#promocoes" className="button button-ghost">
+                Ver promoções
+              </Link>
+            )}
+          </div>
         </div>
         <ul className="hero-perks">
           <li>
@@ -77,21 +84,23 @@ export default async function HomePage() {
       <section>
         <h2 className="section-title">Categorias</h2>
         <div className="chips">
-          {data.categories.map((category) => (
-            <Link
-              key={category.slug}
-              href={`/busca?category=${category.slug}`}
-              className="chip"
-            >
-              {category.label}
-              <span className="chip-count">{category.count}</span>
-            </Link>
-          ))}
+          {data.categories
+            .filter((category) => category.count > 0)
+            .map((category) => (
+              <Link
+                key={category.slug}
+                href={`/busca?category=${category.slug}`}
+                className="chip"
+              >
+                {category.label}
+                <span className="chip-count">{category.count}</span>
+              </Link>
+            ))}
         </div>
       </section>
 
       {data.onSale.length > 0 && (
-        <section>
+        <section id="promocoes">
           <div className="section-header">
             <h2 className="section-title">Em promoção</h2>
             <Link href="/busca?sort=price_asc" className="section-link">
@@ -108,13 +117,13 @@ export default async function HomePage() {
 
       <section>
         <div className="section-header">
-          <h2 className="section-title">Mais bem avaliados</h2>
-          <Link href="/busca?sort=rating" className="section-link">
+          <h2 className="section-title">Novidades</h2>
+          <Link href="/busca?sort=recent" className="section-link">
             Ver tudo
           </Link>
         </div>
         <div className="grid">
-          {data.topRated.map((product) => (
+          {data.featured.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
@@ -122,13 +131,13 @@ export default async function HomePage() {
 
       <section>
         <div className="section-header">
-          <h2 className="section-title">Novidades</h2>
-          <Link href="/busca" className="section-link">
+          <h2 className="section-title">Mais bem avaliados</h2>
+          <Link href="/busca?sort=rating" className="section-link">
             Ver tudo
           </Link>
         </div>
         <div className="grid">
-          {data.featured.map((product) => (
+          {data.topRated.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>

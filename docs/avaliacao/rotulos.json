@@ -3,23 +3,57 @@
   "prs": [
     {
       "pr": 7,
+      "item_tcc": 4,
       "branch": "feat/pagamento-juros-parcelamento",
       "rotulo_autor": "alto"
     },
     {
       "pr": 8,
+      "item_tcc": 6,
       "branch": "style/cabecalho",
       "rotulo_autor": "baixo"
     },
     {
       "pr": 9,
+      "item_tcc": 7,
       "branch": "style/cartao-produto",
       "rotulo_autor": "baixo"
     },
     {
       "pr": 10,
+      "item_tcc": 5,
       "branch": "style/telas-carrinho-pagamento",
       "rotulo_autor": "baixo"
+    },
+    {
+      "pr": 11,
+      "item_tcc": 8,
+      "branch": "feat/pagamento-boleto-dia-util",
+      "rotulo_autor": "alto"
+    },
+    {
+      "pr": 12,
+      "item_tcc": 9,
+      "branch": "feat/vitrine-paginacao",
+      "rotulo_autor": "baixo"
+    },
+    {
+      "pr": 13,
+      "item_tcc": 10,
+      "branch": "feat/carrinho-limite-validade",
+      "rotulo_autor": "alto"
+    },
+    {
+      "pr": 14,
+      "item_tcc": 11,
+      "branch": "style/pagina-inicial-ajustes",
+      "rotulo_autor": "baixo"
+    },
+    {
+      "pr": 15,
+      "item_tcc": 12,
+      "branch": "feat/pedido-sem-cancelamento-em-separacao",
+      "rotulo_autor": "alto"
     }
   ]
 }

@@ -22,8 +22,11 @@
   "comment:overrides": "Vulnerabilidades em dependencias transitivas, que nao declaramos e nao podemos versionar direto. O override sobe so o pacote afetado, sem arrastar a major do pacote pai que o traz. Cada linha sai daqui quando o pai passar a resolver sozinho uma versao >= a fixada.",
   "overrides": {
     "postcss": "^8.5.18",
-    "multer": "^2.3.0",
+    "multer": "^2.5.0",
     "mysql2": "^3.22.0",
-    "deepmerge-ts": "^8.0.0"
+    "deepmerge-ts": "^8.0.0",
+    "body-parser": "^1.20.9",
+    "effect": "^3.22.1",
+    "source-map-js": "^1.2.2"
   }
 }

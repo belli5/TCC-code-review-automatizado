@@ -1,0 +1,4 @@
+{
+  "criterio": "É de alto risco o PR que altera a lógica de autenticação, carrinho, pagamento ou fluxo de compras. O rótulo é atribuído pelo autor a partir do diff, antes de ver a decisão do Jev.",
+  "prs": []
+}

@@ -159,6 +159,21 @@ cupom, faixas de frete, Luhn, CRC16 do PIX, módulo 10 do boleto — sem banco e
 sobem a aplicação inteira contra um SQLite descartável, recriado a cada execução, e percorrem a
 esteira do catálogo à entrega.
 
+## Revisão automatizada no PR
+
+Todo PR contra a `main` passa por três camadas:
+
+1. **Gates determinísticos**, obrigatórios na proteção da branch: lint, typecheck e build; testes
+   unitários; testes de integração; Gitleaks; Semgrep; Trivy; e Zizmor. Qualquer falha bloqueia o
+   merge.
+2. **CodeRabbit**, que resume o PR e comenta linha a linha, mas só informa
+   ([`.coderabbit.yaml`](.coderabbit.yaml)).
+3. **Risk Triage**, que usa o Jev para decidir se o PR pode ser mesclado sem revisão humana.
+   Mudanças no banco de dados ou no pipeline sempre vão para um revisor; nas demais, o PR é
+   liberado só quando o Jev estima pelo menos 85% de chance de ser seguro. Abaixo disso, o PR
+   recebe um aviso de confiança baixa e fica esperando o rótulo `revisado-por-humano`. Detalhes em
+   [docs/risk-triage.md](docs/risk-triage.md).
+
 ## Comandos úteis
 
 | Comando | O que faz |

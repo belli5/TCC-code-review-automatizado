@@ -1,0 +1,48 @@
+name: Risk Triage (Jev)
+
+# pull_request_target roda o workflow e os scripts da branch principal, nunca os
+# do PR. Com pull_request, um PR poderia editar a propria triagem e se liberar.
+# O codigo do PR nao e baixado nem executado: o diff vem da API do GitHub.
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  triage:
+    # O nome do job nao pode ser "Risk Triage": um check com esse nome
+    # satisfaria a regra de protecao mesmo com o status pendente.
+    name: Triagem de risco
+    # Rotulos que nao sao o de revisao humana nao mudam a decisao.
+    if: >-
+      (github.event.action != 'labeled' && github.event.action != 'unlabeled') ||
+      github.event.label.name == 'revisado-por-humano'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: risk-triage-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      checks: read
+      statuses: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/risk-triage
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+
+      # O registro de cada decisao fica no comentario do PR e no resumo do run.
+      - name: Triagem com o Jev
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+        run: node scripts/risk-triage/main.mjs

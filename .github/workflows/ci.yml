@@ -43,6 +43,7 @@ jobs:
       - run: npm ci
       - run: npm run db:generate
       - run: npm run test
+      - run: npm run test:triage
 
   integration-tests:
     name: Integration Tests (gate)
